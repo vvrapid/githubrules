@@ -1,46 +1,64 @@
-# 03 — Project Configuration Template
-
-Copy to the **target app** as `.githubrules/PROJECT_CONFIG.md`. Inspect first; complete known settings. **Unknown is not unlimited.** Keep secrets out of the file.
+# 03 — Project Configuration Template (v4.0)
+Copy/adapt as `.githubrules/PROJECT_CONFIG.md` in the **target app**. Fill from observed reality or established approval. `null`/`DETECT` does **not** grant permission or unlimited spending. Keep secrets out.
 
 ```yaml
 application:
-  name: "TO_FILL"
-  purpose: "TO_FILL"
-  repository: "owner/repo"
-  existing_instructions: ["CLAUDE.md", "AGENTS.md"]
-  task_tracker: "TO_DETECT"
-  architecture: "TO_DETECT"
+  name: TO_FILL
+  repository: owner/repo
+  architecture: DETECT
+  existing_instructions: [AGENTS.md, CLAUDE.md]
+  task_tracker: DETECT
+policy:
+  source: https://github.com/vvrapid/githubrules
+  version: v4.0
+  pinned_commit: PIN_IMMUTABLE_SHA
 governance:
-  githubrules_source: "https://github.com/vvrapid/githubrules"
-  githubrules_ref: "PIN_COMMIT_OR_VERSION"
-  controller: "TO_ASSIGN"
-  max_concurrent_workers: null    # must be approved/established; null != unlimited
+  controller: DETECT
+  max_concurrent_workers: null
   worker_spawn_supported: null
-  read_permissions: "ESTABLISH"
-  edit_permissions: "ESTABLISH"
-  merge_permissions: "ESTABLISH"
-  deploy_permissions: "ESTABLISH"
-  production_data_permissions: "ESTABLISH"
-  approval_required_for: ["extra_spend", "irreversible_prod_changes", "privacy_exceptions", "required_release"]
+  read_permission: DETECT
+  edit_permission: DETECT
+  merge_permission: DETECT
+  deploy_permission: DETECT
+  production_data_permission: DETECT
+  approval_required_for: [unapproved_spend, irreversible_production_change, material_unmitigated_risk, required_release_approval]
+delivery:
+  auto_commit: true   # preference only; actual rights still required
+  auto_merge_when_required_checks_pass: true
+  auto_deploy_when_authorised: true
+  hotfix_optional_checks_after_deploy: true
+  branch_protection: DETECT
+  merge_queue_enabled: null
+  required_status_checks: [DETECT]
+  deployment_owner: DETECT  # one owner per environment: Vercel Git OR GitHub Actions, etc.
+  production_release_gate: DETECT
+  rollback_procedure: DETECT
+  production_smoke_command: DETECT
 budgets:
-  ai_models_approved: []
+  approved_ai_models: []
   ai_spend_limit: null
   github_actions_spend_limit: null
   external_api_spend_limit: null
   automatic_topups: false
+ci:
+  duplicate_push_pr_workflow_checked: false
+  cancel_superseded_feature_pr_checks: true
+  protect_main_and_deploy_runs: true
+  cache_dependencies: true
+  cache_playwright_browsers_when_used: true
+  reuse_verified_build_artifacts_when_supported: true
+  test_impact_selection: DETECT
+  full_suite_schedule: DETECT
+  metrics_source: DETECT
 testing:
-  fast_local_command: "DETECT"
-  unit_command: "DETECT"
-  integration_command: "DETECT"
-  browser_command: "DETECT"
-  required_pr_checks: ["DETECT"]
-  merge_queue_enabled: null
-  release_gate: "DETECT"
-  known_broken_tests: "EXISTING_TRACKER_OR_NONE"
-deployment:
-  environment: "DETECT"
-  release_approvals: "DETECT"
-  rollback: "DETECT"
+  fast_local_command: DETECT
+  lint_typecheck_command: DETECT
+  unit_command: DETECT
+  integration_command: DETECT
+  browser_command: DETECT
+  release_verification: DETECT
+  known_broken_tests_tracker: DETECT
+exceptions: []
 ```
 
-**Instructions:** Values must be observed from application tooling/project instructions or established through user approval. Do not make up a worker cap, spend limit, mandatory command or approval. Reuse existing project configuration if equivalent. If YAML is unsuitable for the project, use equivalent Markdown.
+**Important:** These are policy preferences, not executable CI settings. Adapt to the actual stack, existing required checks and hosting provider. Do not turn `DETECT` into invented settings. Automatic merge/deploy applies only with established authority and satisfied mandatory gates.
