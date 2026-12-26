@@ -1,36 +1,39 @@
-# 04 — Adoption Sequence and CI Safeguards
+# 04 — Adoption and CI Optimisation (v4.0)
 
-## Applying githubrules to any existing app
-1. **Gain access** to this private repo and target app. Resolve genuine access issues; never falsely report reading inaccessible files.
-2. **Pin** the current githubrules commit or release tag. Read files 01–04, then 05 for the reusable invitation prompt.
-3. **Inspect** existing AGENTS.md/CLAUDE.md, controller, tasks, CI, deployment instructions and branch protections. Do not overwrite or duplicate them.
-4. **Compare** existing requirements with the universal policy; higher-priority or stricter legitimate constraints survive. Record material conflicts.
-5. **Add a small reference** to project agent/controller instructions: `Follow .githubrules/PROJECT_CONFIG.md and githubrules policy at pinned ref; prefer speed-first risk-based implementation, subject to existing higher-priority instructions.`
-6. **Adapt** the configuration template to the *real* stack/limits. Put source pin and any exceptions into `.githubrules/ADOPTION.md`; do not store secrets.
-7. **Make only justified CI changes**. Keep required checks functional; test GitHub Actions syntax and relevant trigger/permission paths. CI changes should not needlessly delay independent feature work.
-8. **Proceed with development**. Do not make policy installation a sprawling project.
-9. **Report** files changed, policy ref, preserved safeguards, checks performed, remaining unknowns and next app task.
+## Apply to an existing app — without derailing ongoing work
+1. Read the central README, files 01–04 and usage prompt 05 from an **immutable** commit/tag; verify authorised GitHub access.
+2. Inspect current application instructions, controller/task tracking, workflow triggers, branch protections/rulesets, merge queue, deployment owner, permissions and budgets.
+3. Compare with v4.0. Preserve higher-priority safeguards and legal/security/privacy duties. Prefer approved automatic merge/deployment, but never interpret an unconfigured production release policy as consent.
+4. Add a **compact** local reference in existing AGENTS.md/CLAUDE.md/controller guidance, not a second copied policy. Create/update `.githubrules/PROJECT_CONFIG.md` with observed values.
+5. Record pinned central SHA, adoption date and material deviations in `.githubrules/ADOPTION.md`; never auto-update app authority from future central commits.
+6. Optimise the **actual** stack and measured CI bottlenecks. Make narrow, tested workflow changes. Do not install a generic workflow unchanged.
+7. Continue the app's existing development immediately. Adoption is not a sprawling independent project.
+8. Report exact changed files, pin, tests, merge/deploy status, preserved gates, cost improvements and blockers.
 
-## New app
-Inspect the planned stack, set initial project values, implement a **small relevant required check**, separate expensive R2/R3/release verification, then begin feature work. Do not invent an elaborate CI pipeline before code exists.
+## CI change checklist
+- [ ] Required checks, branch protections, release approvals and merge queue remain effective.
+- [ ] Required gate completes for relevant code/metadata/docs PRs; selective expensive jobs do not leave pending checks.
+- [ ] `merge_group` handled if merge queue enabled.
+- [ ] No duplicate full test/build/deploy for the same revision without an explicit requirement.
+- [ ] Obsolete PR/branch runs cancelled safely, but active main/release/production jobs protected.
+- [ ] Fast deterministic tests first; affected-test selection includes shared dependencies.
+- [ ] Full suites remain available, run for high-risk/release needs and on a configured cadence.
+- [ ] Cache keys account for runtime, lockfile, browser version; Playwright downloads reused where supported.
+- [ ] Parallelism evaluated for wall-time and **total billed minutes**.
+- [ ] Runners/timeouts/retries/artifact retention measured and controlled.
+- [ ] Actions have least-privilege tokens, version-pinned dependencies and no privileged execution of untrusted PR code.
+- [ ] One authoritative deployment system per environment, no duplicate Vercel/Actions deploy.
+- [ ] Reusable immutable build artifacts when provider/architecture supports them.
+- [ ] Production smoke verification, incident response and rollback available.
+- [ ] Irreversible schema/data migrations separately authorised and appropriately protected.
+- [ ] Real GitHub/org spending limit where available; no automatic top-ups.
+- [ ] Actual YAML/scripts, event triggers and permission paths validated before rollout.
 
-## CI acceptance checklist
-- [ ] Existing branch/ruleset required checks identified and preserved.
-- [ ] PR check reliably completes (including doc-only PRs); avoid workflow-level path filters that strand required check as pending.
-- [ ] If merge queue enabled, check relevant `merge_group` triggers.
-- [ ] Cheap validation before expensive work.
-- [ ] Actual dependency/runtime setup for this stack; no fictitious script path.
-- [ ] Job timeouts reflect measurements, not arbitrary target completion.
-- [ ] Obsolete PR runs cancelled when safe; releases/deploys protected.
-- [ ] High-risk code still gets applicable security and integration verification.
-- [ ] Untrusted PR code cannot access privileged secrets/tokens.
-- [ ] Versioned trusted actions/dependencies appropriately.
-- [ ] Known failing suites separated only with issue/owner/alternative coverage/recovery plan.
-- [ ] No auto top-ups; GitHub account-level enforced budget settings verified separately if hard stop needed.
-- [ ] Test actual YAML/config with project tooling and appropriate PR.
+## Hotfix route
+Implement a minimal change → targeted essential tests → satisfy **all mandatory** GitHub/security/release gates → merge/deploy automatically **where authorised** → production smoke test → run deferred **non-blocking** checks → address regressions immediately, including rollback when appropriate.
 
-## Not a universal workflow
-No generic `ci.yml` is installed by this repo. A copied workflow could break a Python, iOS, Node, Rust, mobile or database project. The target controller **must generate stack-specific CI** and verify the actual script commands and permissions.
+## New apps
+Build a **minimal, consistently reportable** required check appropriate to the stack, configure a single deployment owner, fast feedback and risk-based expensive jobs. Do not over-engineer a large CI system before it is needed.
 
-## Updating existing adoption
-Pin newer githubrules source, diff the changed rules, reconcile with current project policy and constraints, test policy/CI adjustments, then update the pin. Never silently rewrite active application configurations.
+## Updating a previously adopted app
+Diff central versions, inspect current app policy/permissions, reconcile changes, validate changed CI and update the pin. A central docs change alone does not alter an app's rights, spend caps or production deployment settings.
