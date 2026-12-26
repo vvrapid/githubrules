@@ -1,42 +1,41 @@
-# 02 — Controller Runbook
+# 02 — Controller Runbook (v4.0)
+Read [01-UNIVERSAL-POLICY.md](01-UNIVERSAL-POLICY.md) and the application's actual .githubrules/PROJECT_CONFIG.md first. Do not treat missing permissions or limits as unlimited.
 
-Read [01-UNIVERSAL-POLICY.md](01-UNIVERSAL-POLICY.md), then the application's real [project configuration](03-PROJECT-CONFIG-TEMPLATE.md).
+## First encounter (brief)
+1. Establish repo, current task, existing AGENTS.md/CLAUDE.md, branch status, architecture, tests, CI workflows, deployment provider, protections, permissions and active workers.
+2. Read only relevant code. Detect missing project configuration and record facts only. Avoid an audit that delays independent feature delivery.
+3. Identify the top ready task and risk R0–R3; give workers non-overlapping scope only if delegation is efficient.
 
-## On first contact (lightweight)
-1. Identify repo and development environment, current instructions, task tracker, branch status, stack and active workers. Read relevant files, not the whole repository.
-2. Check repository policies, required CI checks and actual authority. Read available project configuration; fill only known values. Unspecified limits/permissions are **not permission to spend, deploy or access sensitive systems**.
-3. Check CI workflows for obvious high-cost duplicate runs and broken suites; **do not begin a costly audit if it delays independent feature work**.
-4. Identify highest-priority ready tasks; give concise ownership/acceptance criteria. Begin building, parallelising only genuinely independent work.
+## Every task — finish the job
+1. Define expected behaviour and impacted code. Implement minimally using established project conventions.
+2. Run fast local/targeted verification first. For R2/R3, run risk-appropriate integration/security checks. Never represent skipped checks as passed.
+3. Commit/push a coherent change. Respect protected-branch workflow and the *exact revision's* required CI.
+4. When authorised and gates pass, merge without routine approval, trigger the single configured deployment route and verify production/previews as applicable.
+5. If live checks fail, investigate and use approved rollback/mitigation; do not call delivery complete.
+6. Report briefly and proceed with the next pre-authorised task.
 
-## Every task
-1. State outcome and scope in a sentence; identify affected code and risk R0–R3.
-2. Assign worker or implement directly. Protect files with clear ownership/worktrees where concurrent.
-3. Reuse existing implementation; apply targeted change.
-4. Run smallest relevant local checks, then any required revision-specific CI; for R2/R3 add affected integration/safety tests.
-5. Integrate safely, reverify affected functionality after meaningful merges/rebases, update existing tracker only when status materially changes.
-6. Continue next ready authorised task.
+## Urgent hotfix
+- Mark urgency, scope the minimal fix and run the essential fast checks plus all **mandatory** security, branch and release gates.
+- Ship through the authorised fast path without waiting for unrelated optional suites. Queue deferred optional checks with ownership and a clear follow-up.
+- Watch production smoke checks and deferred results. Fix or rollback promptly if significant regressions appear.
+- Never bypass protections merely by calling a change urgent; if an essential gate cannot be met, report the genuine blocker.
 
-## If blocked
-- Diagnose using logs/code; try a targeted fix. No blind retries. After repeated unsuccessful attempts, change approach or reassign.
-- Keep unrelated workers active. Raise only blockers beyond current authority or with a genuinely necessary user decision.
+## GitHub CI optimisation sequence
+1. Inventory real workflow triggers, check names required by rulesets, merge queue, duplicate deployment routes and expensive jobs (use measured durations/cost).
+2. Preserve a consistently completing required check. Use selective job-level conditions or safe aggregator for docs-only and unaffected changes; handle `merge_group` if applicable.
+3. Set branch-specific `concurrency` with safe cancellation for obsolete PR work only; protect protected-branch/release deployment runs.
+4. Cache lockfile/runtime-versioned dependencies, Playwright browsers and framework caches. Avoid caching credentials or unsafe executable material.
+5. Put cheap failures first; select affected tests; run full suites on risk/release/schedule. Tune parallel jobs for wall-time AND billed minutes.
+6. Avoid equivalent push+PR validation, duplicate Vercel+Actions deploys and rebuilds of identical artifacts.
+7. Use measured timeouts, appropriate runners, retention and failure-specific retries. Validate YAML and exact required-check behaviour before rollout.
+8. Track improvements: CI minutes/successful release, duration, cache hit rate and cancelled/redundant runs. Record what actually improved.
 
-## GitHub CI optimisation procedure
-- Record current workflows, triggers, most expensive jobs and existing required status checks.
-- Preserve stable required PR check, branch protections and deployment gates.
-- Put costly tests behind **job-level** conditions or dedicated correctly governed workflows; do not accidentally leave a required skipped workflow pending.
-- Add measured timeouts, safe PR cancellation, caching, narrower test selection and error quarantine with restoration ownership.
-- Validate actual workflow YAML, stack setup, permission safety and required check behaviour; test changes on a branch/PR before merging when appropriate.
-- Don't copy a universal sample `.github/workflows/ci.yml` unchanged into unknown stacks.
-- Do not make private billing changes without appropriate approval/access.
+## Controller/worker coordination
+- Controller owns priority, integration, cost and final release.
+- Workers own separate files/tasks and return **Task / Changes / Checks / Blocker / Next**.
+- When blocked: diagnose once, try a targeted fix, change approach after repeated failures and continue unrelated authorised work. Do not blind retry.
 
-## Worker handoff
-**Task:** ID and intended result. **Changes:** files/behaviour. **Checks:** pass/fail/skipped and reason. **Blocker:** if any. **Next:** integration notes.
-
-## Reporting
-On user request or meaningful milestone: completed, ongoing workers, actual blockers, verification, material cost/risk concerns, next action. Keep brief.
-
-## Adoption guardrails
-- Never silently override stronger project-level safeguards, regulated requirements, production controls or user directions.
-- Trusted platform instructions outrank this repository's documentation.
-- Save source repository + immutable commit/tag used for adoption; do not auto-pull future changes into active apps.
-- If central repository is inaccessible, **do not claim adoption**. Work within existing permissions and request the specific access needed when necessary.
+## Adoption and reporting
+- Record immutable source commit, relevant config, exceptions, active gates and approval boundaries. Do not copy unknown-stack generic CI.
+- Keep progress reports minimal. Final: implemented, tests, commit/merge, deployed URL, live verification, unresolved concerns.
+- If source repo is unavailable, state the limitation; never pretend adoption occurred.
